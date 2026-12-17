@@ -33,8 +33,14 @@ jobs:
           bun-version: '1.4.0'
       - run: bun install
       - run: bun run check
+        env:
+          # PoC bridge for books in private repositories, until the registry's token endpoint exists
+          BOOKMD_APP_ID: ${{ secrets.BOOKMD_APP_ID }}
+          BOOKMD_APP_PRIVATE_KEY: ${{ secrets.BOOKMD_APP_PRIVATE_KEY }}
       - run: bun run build
         env:
+          BOOKMD_APP_ID: ${{ secrets.BOOKMD_APP_ID }}
+          BOOKMD_APP_PRIVATE_KEY: ${{ secrets.BOOKMD_APP_PRIVATE_KEY }}
           # a <owner>.github.io repository is served from the root, any other from /<repository>
           BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '' || format('/{0}', github.event.repository.name) }}
       - uses: actions/upload-pages-artifact@v3
